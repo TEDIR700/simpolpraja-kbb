@@ -1,0 +1,25 @@
+{
+  "name": "SIMPOLPRAJA-KBB",
+  "short_name": "SIMPOLPRAJA",
+  "description": "Sistem Informasi Satuan Polisi Pamong Praja Kabupaten Bandung Barat",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#064e3b",
+  "theme_color": "#0b5e46",
+  "icons": [
+    {
+      "src": "https://lh3.googleusercontent.com/d/1VfBiYvhB9ClJ6ESp2VRmBqbKyCOE0rbm",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://lh3.googleusercontent.com/d/1VfBiYvhB9ClJ6ESp2VRmBqbKyCOE0rbm",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

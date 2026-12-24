@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b5e46">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.json">
+  <title>SIMPOLPRAJA-KBB</title>
+  <style>
+    :root { --bg: #064e3b; --accent: #eab308; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background: var(--bg); font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      overflow: hidden;
+    }
+    #appFrame { width: 100%; height: 100%; border: 0; display: block; background: #fff; }
+    #installBanner {
+      position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 9999;
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 14px; border-radius: 14px; background: rgba(6, 78, 59, 0.96);
+      color: #fff; border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3); font-size: 12px;
+    }
+    #installBanner button { border: 0; border-radius: 10px; padding: 8px 12px; font-weight: 700; font-size: 12px; cursor: pointer; }
+    #btnInstallNow { background: var(--accent); color: #0f172a; }
+    #btnDismiss { background: rgba(255, 255, 255, 0.16); color: #fff; }
+    #fallbackBox {
+      display: none; position: fixed; inset: 0; padding: 24px; color: #fff;
+      background: linear-gradient(160deg, #064e3b, #0f172a);
+      flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px;
+    }
+    #fallbackBox a {
+      display: inline-block; padding: 12px 18px; border-radius: 12px;
+      background: var(--accent); color: #0f172a; font-weight: 800; text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <iframe
+    id="appFrame"
+    src="GANTI_DENGAN_URL_EXEC_ANDA"
+    allow="camera; geolocation; microphone; clipboard-read; clipboard-write"
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+
+  <div id="fallbackBox">
+    <h2 style="margin:0;">SIMPOLPRAJA-KBB</h2>
+    <p style="margin:0;max-width:420px;font-size:14px;opacity:.9;">
+      Sesi Google Apps Script membutuhkan pembukaan jendela penuh agar login &amp; cetak PDF berjalan optimal.
+    </p>
+    <a id="openDirectLink" href="GANTI_DENGAN_URL_EXEC_ANDA" target="_top" rel="noopener noreferrer">
+      Buka Aplikasi SIMPOLPRAJA-KBB
+    </a>
+  </div>
+
+  <div id="installBanner">
+    <div>
+      <strong>Instal SIMPOLPRAJA-KBB</strong><br>
+      <span style="opacity:.85;">Akses cepat dari layar utama HP</span>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <button id="btnDismiss" type="button">Nanti</button>
+      <button id="btnInstallNow" type="button">Instal</button>
+    </div>
+  </div>
+
+  <script>
+    const EXEC_URL = 'GANTI_DENGAN_URL_EXEC_ANDA';
+    const frame = document.getElementById('appFrame');
+    const fallback = document.getElementById('fallbackBox');
+    const banner = document.getElementById('installBanner');
+    const btnInstall = document.getElementById('btnInstallNow');
+    const btnDismiss = document.getElementById('btnDismiss');
+    let deferredPrompt = null;
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      banner.style.display = 'flex';
+    });
+
+    btnInstall.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice.catch(() => {});
+      deferredPrompt = null;
+      banner.style.display = 'none';
+    });
+
+    btnDismiss.addEventListener('click', () => { banner.style.display = 'none'; });
+
+    let loaded = false;
+    frame.addEventListener('load', () => {
+      loaded = true;
+      try {
+        const href = frame.contentWindow.location.href;
+        if (href && href.includes('accounts.google.com')) {
+          fallback.style.display = 'flex';
+        }
+      } catch (_) {}
+    });
+
+    setTimeout(() => { if (!loaded) fallback.style.display = 'flex'; }, 6000);
+  </script>
+</body>
+</html>
